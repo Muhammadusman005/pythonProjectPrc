@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='register.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+
+    <!-- Simple client-side validation helper -->
+    <script>
+        function validateForm(e) {
+            const form = e.target;
+            const username = form.username.value.trim();
+            const password = form.password.value.trim();
+            if (!username || !password) {
+                e.preventDefault();
+                alert("Please fill in both username and password.");
+            }
+        }
+    </script>
+    
+    <!-- Prevent default form styles flash -->
+</head>
+<body>
+    <main class="container">
+        <section class="card">
+            <h1 class="title">Create your account</h1>
+            <form class="form" action="/register" method="POST" onsubmit="validateForm(event)">
+                <div class="field">
+                    <label for="username">Username</label>
+                    <input id="username" name="username" type="text" placeholder="Enter username" required>
+                </div>
+                <div class="field">
+                    <label for="password">Password</label>
+                    <input id="password" name="password" type="password" placeholder="Enter password" required minlength="4">
+                </div>
+                <button class="btn" type="submit">Register</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>
+
